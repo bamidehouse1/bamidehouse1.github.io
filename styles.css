@@ -55,3 +55,5 @@ body.lightbox-open {
 .section-photo figcaption{padding:12px 15px;font-size:11px;font-weight:700;color:#566679}
 .section-photo-wide img{height:380px;object-position:center 30%}
 @media(max-width:650px){.section-photo img{height:260px}.section-photo-wide img{height:300px}}
+
+.project-charts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.project-charts figure{margin:0;background:#fff;border-radius:12px;overflow:hidden}.project-charts img{width:100%;height:auto}.project-charts figcaption{padding:10px 12px;font-size:10px;line-height:1.6;color:#566679}@media(max-width:650px){.project-charts{grid-template-columns:1fr}}
