@@ -1,1 +1,123 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Request Bamidele Idris Oluwakayode CV</title><style>body{font-family:Arial,sans-serif;background:#f4f7f9;color:#172638;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;box-sizing:border-box}main{background:#fff;border:1px solid #dfe6ed;border-radius:18px;padding:36px;max-width:620px}label{display:block;font-weight:700;margin:18px 0 6px}input,textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #cfd9e2;border-radius:9px;font:inherit}button{display:inline-block;background:#101c2c;color:#fff;border:0;font-weight:700;padding:14px 20px;border-radius:10px;margin-top:22px;cursor:pointer}a{color:#0e9b88;font-weight:700}</style></head><body><main><h1>Request my CV</h1><p>My CV is available on request so I can keep track of who is asking and why. Please complete this short form. It will open your email app with your request ready to send.</p><form id="cvRequest"><label for="name">Your name</label><input id="name" required><label for="organisation">Organisation</label><input id="organisation"><label for="role">Role or opportunity</label><input id="role"><label for="purpose">Why are you requesting my CV?</label><textarea id="purpose" rows="4" required></textarea><button type="submit">Send CV request by email</button></form><p><a href="../">Return to portfolio</a></p></main><script>document.getElementById('cvRequest').addEventListener('submit',function(e){e.preventDefault();var name=document.getElementById('name').value;var org=document.getElementById('organisation').value;var role=document.getElementById('role').value;var purpose=document.getElementById('purpose').value;var subject=encodeURIComponent('CV request from '+name);var body=encodeURIComponent('Hello Bamidele,\n\nI would like to request your CV.\n\nName: '+name+'\nOrganisation: '+org+'\nRole or opportunity: '+role+'\nPurpose: '+purpose+'\n');window.location.href='mailto:bamideleidrisoluwakayode@gmail.com?subject='+subject+'&body='+body;});</script><script data-goatcounter="https://bamideleportfolio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request Bamidele Idris Oluwakayode CV</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:Arial,sans-serif;background:#f4f7f9;color:#172638;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px}
+  main{background:#fff;border:1px solid #dfe6ed;border-radius:18px;padding:36px;max-width:620px;width:100%}
+  h1{margin-top:0}
+  label{display:block;font-weight:700;margin:18px 0 6px}
+  input,textarea{width:100%;padding:12px;border:1px solid #cfd9e2;border-radius:9px;font:inherit}
+  button{display:inline-block;background:#101c2c;color:#fff;border:0;font-weight:700;padding:14px 20px;border-radius:10px;margin-top:22px;cursor:pointer;font:inherit}
+  button[disabled]{opacity:.6;cursor:wait}
+  .fallback{margin-top:26px;padding-top:18px;border-top:1px solid #dfe6ed}
+  .fallback p{margin:0 0 10px}
+  .fallback button{background:#fff;color:#101c2c;border:1px solid #101c2c;margin:6px 6px 0 0;padding:11px 14px}
+  #status{margin-top:18px;padding:12px 14px;border-radius:9px;display:none}
+  #status.success{display:block;background:#e7f6f1;color:#0b5c4d}
+  #status.error{display:block;background:#fdecec;color:#7a1f1f}
+  a{color:#0e9b88;font-weight:700}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>Request my CV</h1>
+  <p>My CV is available on request so I can keep track of who is asking and why. Please complete this short form, then choose how to send it. Your request will open ready to send, and I will reply to your email address with my CV.</p>
+
+  <form id="cvRequest" novalidate>
+    <label for="name">Your name</label>
+    <input id="name" name="name" autocomplete="name" required>
+
+    <label for="email">Your email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+
+    <label for="organisation">Organisation</label>
+    <input id="organisation" name="organisation" autocomplete="organization">
+
+    <label for="role">Role or opportunity</label>
+    <input id="role" name="role">
+
+    <label for="purpose">Why are you requesting my CV?</label>
+    <textarea id="purpose" name="purpose" rows="4" required></textarea>
+
+    <div id="status" role="status" aria-live="polite"></div>
+  </form>
+
+  <div class="fallback">
+    <p><strong>Choose how to send your request:</strong></p>
+    <button type="button" id="gmailBtn">Open in Gmail</button>
+    <button type="button" id="mailBtn">Open email app</button>
+    <button type="button" id="copyBtn">Copy request</button>
+  </div>
+
+  <p><a href="../">Return to portfolio</a></p>
+</main>
+
+<script>
+  var TO = "bamideleidrisoluwakayode@gmail.com";
+
+  function values() {
+    return {
+      name: document.getElementById('name').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      organisation: document.getElementById('organisation').value.trim(),
+      role: document.getElementById('role').value.trim(),
+      purpose: document.getElementById('purpose').value.trim()
+    };
+  }
+  function valid(v) {
+    if (!v.name || !v.purpose) return "Please add your name and why you are requesting my CV.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) return "Please add a valid email address so I can reply with my CV.";
+    return "";
+  }
+  function subject(v) { return "CV request from " + v.name; }
+  function body(v) {
+    return "Hello Bamidele,\n\nI would like to request your CV.\n\n" +
+      "Name: " + v.name + "\n" +
+      "Email: " + v.email + "\n" +
+      "Organisation: " + v.organisation + "\n" +
+      "Role or opportunity: " + v.role + "\n" +
+      "Purpose: " + v.purpose + "\n";
+  }
+  function showStatus(text, kind) {
+    var el = document.getElementById('status');
+    el.textContent = text;
+    el.className = kind;
+  }
+
+  document.getElementById('cvRequest').addEventListener('submit', function (e) { e.preventDefault(); });
+
+  document.getElementById('gmailBtn').addEventListener('click', function () {
+    var v = values(); var err = valid(v);
+    if (err) { showStatus(err, "error"); return; }
+    window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(TO) +
+      "&su=" + encodeURIComponent(subject(v)) + "&body=" + encodeURIComponent(body(v)), "_blank");
+  });
+
+  document.getElementById('mailBtn').addEventListener('click', function () {
+    var v = values(); var err = valid(v);
+    if (err) { showStatus(err, "error"); return; }
+    window.location.href = "mailto:" + TO + "?subject=" + encodeURIComponent(subject(v)) +
+      "&body=" + encodeURIComponent(body(v));
+  });
+
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    var v = values(); var err = valid(v);
+    if (err) { showStatus(err, "error"); return; }
+    var text = "To: " + TO + "\nSubject: " + subject(v) + "\n\n" + body(v);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showStatus("Request copied. Paste it into an email to " + TO + ".", "success");
+      }, function () { showStatus(text, "error"); });
+    } else {
+      showStatus(text, "error");
+    }
+  });
+</script>
+<script data-goatcounter="https://bamideleportfolio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
